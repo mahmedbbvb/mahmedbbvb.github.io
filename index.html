@@ -4,715 +4,131 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<title>English I · A1 · أسئلة الامتحان</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%D8%AA%3C/text%3E%3C/svg%3E">
-<style>
-:root{
-  --bg:#f5f6f8; --card:#ffffff; --ink:#111827; --muted:#6b7280; --line:#dfe3ea;
-  --accent:#0f766e; --accent-ink:#ffffff;
-  --ok-bg:#dcfce7; --ok-line:#16a34a; --ok-ink:#14532d;
-  --no-bg:#fee2e2; --no-line:#dc2626; --no-ink:#7f1d1d;
-}
-*{box-sizing:border-box}
-[hidden]{display:none !important}
-html,body{margin:0;padding:0}
-body{
-  background:var(--bg); color:var(--ink);
-  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
-  -webkit-text-size-adjust:100%;
-  overflow-x:hidden;
-}
-h1,h2,p{margin:0}
-button{font-family:inherit}
-
-.topbar{
-  position:sticky; top:0; z-index:20;
-  background:rgba(255,255,255,.97);
-  border-bottom:1px solid var(--line);
-  padding:10px 12px 8px;
-  backdrop-filter:saturate(1.2) blur(6px);
-}
-.topbar-row{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
-.brand{flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis}
-.tabs{flex:0 0 auto; margin-inline-start:auto}
-.brand{font-size:14.5px; font-weight:700; color:var(--accent); white-space:nowrap}
-.tabs{display:flex; gap:5px}
-.tab{
-  border:1px solid var(--line); background:#fff; color:#374151;
-  border-radius:999px; padding:6px 10px; font-size:12.5px; font-weight:600;
-  display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
-}
-.tab.is-active{background:var(--accent); border-color:var(--accent); color:#fff}
-.badge{
-  background:#e5e7eb; color:#374151; border-radius:999px;
-  min-width:18px; padding:0 5px; font-size:11px; line-height:18px; text-align:center;
-}
-.tab.is-active .badge{background:rgba(255,255,255,.25); color:#fff}
-.meta{display:flex; align-items:center; justify-content:space-between; margin-top:8px; font-size:13px; font-weight:600}
-.muted{color:var(--muted); font-weight:500}
-.progress{height:5px; background:#e5e7eb; border-radius:999px; margin-top:6px; overflow:hidden}
-.progress-fill{height:100%; width:0; background:var(--accent); border-radius:999px; transition:width .2s ease}
-
-main{padding:12px 12px calc(116px + env(safe-area-inset-bottom)); max-width:640px; margin:0 auto}
-
-@media (max-width:359px){
-  .brand{font-size:13px}
-  .tab{font-size:11.5px; padding:5px 7px; gap:4px}
-  .badge{min-width:16px; font-size:10px; line-height:16px; padding:0 4px}
-}
-
-/* ---------- home ---------- */
-.home-head{margin:2px 2px 12px}
-.home-head h2{font-size:18px; margin-bottom:3px}
-.home-head p{font-size:13px}
-.lectures{display:grid; gap:10px}
-.lec{
-  background:#fff; border:1px solid var(--line); border-radius:16px;
-  box-shadow:0 1px 2px rgba(16,24,40,.04); overflow:hidden;
-}
-.lec-main{
-  display:grid; gap:7px; width:100%; padding:14px 14px 13px;
-  background:none; border:0; text-align:start; cursor:pointer; color:inherit;
-}
-.lec-main:active{background:#f9fafb}
-.lec-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
-.lec-title{font-size:15px; font-weight:700; color:var(--ink); flex:1 1 auto}
-.lec-title bdi{unicode-bidi:isolate}
-.lec-count{
-  font-size:11.5px; font-weight:700; color:var(--muted);
-  background:#f3f4f6; border-radius:999px; padding:3px 8px; white-space:nowrap;
-}
-.lec-sub{font-size:12px; color:var(--muted); direction:ltr; text-align:right}
-.lec-note{font-size:11.5px; color:#4b5563; background:#f7f8fa; border:1px solid #e6e9ee; border-radius:10px; padding:7px 9px; line-height:1.55}
-.lec-note.warn{color:#92400e; background:#fffbeb; border-color:#fde68a}
-.lec-bar{height:6px; background:#eef1f5; border-radius:999px; overflow:hidden; margin-top:2px}
-.lec-bar i{display:block; height:100%; background:var(--accent); border-radius:999px}
-.lec-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12.5px; font-weight:600}
-.lec-progress{color:var(--muted)}
-.lec-go{color:var(--accent)}
-
-/* ---------- quiz ---------- */
-.qhead{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:0 2px 9px}
-.qchip{
-  font-size:11.5px; font-weight:700; color:#374151; background:#eef1f5;
-  border:1px solid #e2e6ec; border-radius:999px; padding:3px 9px; direction:ltr;
-}
-.qchip.lec{background:#ecfdf5; border-color:#a7f3d0; color:#0f766e}
-.qchip.derived{background:#fffbeb; border-color:#fde68a; color:#92400e}
-.qcard{
-  margin:0 0 12px; background:#fff; border:1px solid var(--line);
-  border-radius:16px; padding:14px 15px;
-  box-shadow:0 1px 2px rgba(16,24,40,.04);
-}
-.qtext{
-  direction:ltr; text-align:left; font-size:16px; line-height:1.5;
-  font-weight:600; color:#111827; overflow-wrap:break-word;
-}
-.qtext sub{font-size:.72em}
-.options{display:grid; gap:9px}
-.opt{
-  direction:ltr; text-align:left;
-  width:100%; padding:13px 15px; min-height:52px;
-  border:1.5px solid var(--line); border-radius:13px; background:#fff;
-  font-size:15.5px; line-height:1.4; color:#1f2937; font-weight:500;
-  transition:background .12s ease,border-color .12s ease;
-  cursor:pointer;
-}
-.opt:active{transform:scale(.995)}
-.opt .ol{font-weight:700; color:var(--muted); margin-inline-end:6px}
-.opt .ot{unicode-bidi:isolate; overflow-wrap:break-word}
-.opt sub{font-size:.72em}
-.opt.correct{background:var(--ok-bg); border-color:var(--ok-line); color:var(--ok-ink); font-weight:700}
-.opt.correct .ol{color:var(--ok-ink)}
-.opt.wrong{background:var(--no-bg); border-color:var(--no-line); color:var(--no-ink); font-weight:700}
-.opt.wrong .ol{color:var(--no-ink)}
-.opt[disabled]{cursor:default}
-.feedback{margin-top:12px; font-size:14.5px; font-weight:600; min-height:22px; line-height:1.5; overflow-wrap:break-word}
-.feedback.ok{color:#15803d}
-.feedback.no{color:#b91c1c}
-.feedback .en{unicode-bidi:isolate; direction:ltr; display:inline-block}
-.qnote{
-  margin-top:10px; font-size:12.5px; line-height:1.6; color:#92400e;
-  background:#fffbeb; border:1px solid #fde68a; border-radius:12px; padding:9px 11px;
-}
-.qnote .en{unicode-bidi:isolate; direction:ltr}
-.qnote sub{font-size:.72em}
-.pagefoot{margin-top:24px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap}
-.foot-btn{
-  display:inline-flex; align-items:center; gap:7px;
-  border:1px solid var(--line); background:#fff; color:#374151;
-  border-radius:999px; padding:10px 15px; font-size:14px; font-weight:600;
-  box-shadow:0 1px 2px rgba(16,24,40,.05); min-height:40px;
-}
-.foot-btn svg{width:17px; height:17px; flex:none}
-.foot-btn.danger{color:#b91c1c; border-color:#fca5a5; background:#fff}
-
-/* ---------- mistakes ---------- */
-.mistakes-head{margin-bottom:10px}
-.mistakes-head h2{font-size:18px; margin-bottom:4px}
-.mistakes-head p{font-size:13px}
-.filters{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
-.chip{
-  border:1px solid var(--line); background:#fff; color:#374151;
-  border-radius:999px; padding:6px 11px; font-size:12.5px; font-weight:600;
-}
-.chip.is-active{background:var(--accent); border-color:var(--accent); color:#fff}
-.mistakes-list{display:grid; gap:12px}
-.m-group{
-  display:flex; align-items:center; justify-content:space-between; gap:8px;
-  font-size:13.5px; font-weight:700; color:var(--accent); margin:6px 2px 0;
-}
-.m-group span{font-size:12px; font-weight:600; color:var(--muted)}
-.m-card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 13px}
-.m-body{display:grid; gap:5px}
-.m-title{font-size:12px; font-weight:700; color:var(--muted)}
-.m-title bdi{unicode-bidi:isolate; direction:ltr}
-.m-q{direction:ltr; text-align:left; font-size:14px; color:#1f2937; line-height:1.45; font-weight:600; margin:2px 0 3px; overflow-wrap:break-word}
-.m-q sub{font-size:.72em}
-.m-chosen{font-size:13.5px; color:#b91c1c; line-height:1.45; overflow-wrap:break-word}
-.m-right{font-size:13.5px; color:#15803d; font-weight:600; line-height:1.45; overflow-wrap:break-word}
-.m-chosen .en,.m-right .en{unicode-bidi:isolate; direction:ltr; display:inline-block}
-.m-chosen sub,.m-right sub{font-size:.72em}
-.m-jump{
-  justify-self:start; margin-top:7px; border:1px solid var(--accent);
-  background:#ecfdf5; color:var(--accent); font-size:13px; font-weight:700;
-  border-radius:10px; padding:8px 12px;
-}
-.empty{color:var(--muted); text-align:center; padding:28px 10px; font-size:14.5px; line-height:1.6}
-
-/* ---------- nav ---------- */
-.navbar{
-  position:fixed; inset-inline:0; bottom:0; z-index:20;
-  display:grid; grid-template-columns:1fr 1fr; gap:10px;
-  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-  background:#fff; border-top:1px solid var(--line);
-  box-shadow:0 -2px 10px rgba(16,24,40,.06);
-  max-width:640px; margin:0 auto;
-}
-.nav-btn{
-  padding:14px 10px; border-radius:13px; border:1.5px solid var(--line);
-  background:#fff; font-size:16px; font-weight:700; color:#374151;
-}
-.nav-btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
-.nav-btn:disabled{opacity:.4}
-.nav-btn.danger{background:#dc2626; border-color:#dc2626; color:#fff}
-
-/* ---------- modals ---------- */
-.modal{
-  position:fixed; inset:0; z-index:40; background:rgba(17,24,39,.45);
-  display:flex; align-items:center; justify-content:center; padding:20px;
-}
-.modal-card{
-  background:#fff; border-radius:18px; padding:18px; width:100%; max-width:340px;
-  box-shadow:0 12px 40px rgba(0,0,0,.25);
-}
-.modal-card h2{font-size:17px; margin-bottom:8px}
-.modal-card p{font-size:14px; color:#4b5563; line-height:1.5}
-.modal-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px}
-.toast{
-  position:fixed; inset-inline:0; bottom:86px; z-index:50;
-  margin:0 auto; width:max-content; max-width:90%;
-  background:#111827; color:#fff; font-size:13.5px; font-weight:600;
-  padding:10px 16px; border-radius:999px;
-}
-body.is-locked{overflow:hidden}
-.intro-modal{background:rgba(17,24,39,.55); z-index:45; padding:18px}
-.intro-card{
-  font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
-  max-width:340px; padding:20px 18px 18px; max-height:calc(100vh - 36px);
-  overflow-y:auto; border-radius:20px;
-}
-.intro-warn{display:flex; justify-content:center; margin:0 0 10px}
-.intro-warn svg{display:block}
-.intro-card h2{font-size:17px; color:#374151; font-weight:700; margin-bottom:12px; text-align:center}
-.intro-card .intro-line{font-size:14.5px; line-height:1.65; color:#4b5563; margin:0 0 9px}
-.intro-card .intro-line:last-of-type{margin-bottom:0}
-.intro-card .intro-highlight{
-  margin:15px 0 17px; padding:13px 10px; border-radius:13px;
-  background:#fffbeb; color:#92400e; border:1px solid #fde68a;
-  font-size:20px; font-weight:800; line-height:1.55; text-align:center;
-  letter-spacing:.2px;
-}
-.intro-card .intro-highlight .saw{height:1.4em; width:auto; vertical-align:-0.2em; margin-inline-start:3px}
-.intro-ok{width:100%; padding:14px 10px; font-size:15.5px; border-radius:13px}
-.about-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px}
-.about-actions .nav-btn{font-size:14px; padding:13px 8px}
-
-/* ---------- link back to the subject hub ---------- */
-.foot-btn.hub{color:var(--accent); border-color:#a7f3d0; background:#ecfdf5; text-decoration:none}
-.foot-btn.hub:active{background:#d1fae5}
-
-.study{display:grid; gap:10px; margin-top:10px}
-.study-card{background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:11px 12px}
-.study-title{font-size:12.5px; font-weight:800; color:#0f766e; margin-bottom:8px; display:flex; align-items:center; gap:6px}
-.study-title::before{content:""; width:7px; height:7px; border-radius:50%; background:#0f766e; flex:none}
-.terms{list-style:none; margin:0; padding:0; display:grid; gap:6px}
-.terms li{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; font-size:14px; line-height:1.45; padding:5px 8px; border-radius:9px; background:#f8fafc}
-.term-en{font-weight:700; color:#0f172a; letter-spacing:.1px}
-.term-eq{color:#9ca3af; font-weight:600}
-.term-ar{color:#134e4a; font-weight:600}
-.explain-card{background:#f0fdfa; border-color:#99f6e4}
-.explain-text{font-size:14.5px; line-height:1.7; color:#134e4a; margin:0; font-weight:500}
-.m-terms{font-size:12.5px; color:#0f172a; background:#f8fafc; border-radius:8px; padding:6px 8px; line-height:1.6}
-.m-explain{font-size:12.5px; color:#134e4a; background:#f0fdfa; border-radius:8px; padding:6px 8px; line-height:1.6}
-
-/* General Anatomy site additions on top of the shared study-app styles */
-.brandbox{display:flex; flex-direction:column; gap:2px; min-width:0}
-.credit{
-  font-size:12.5px; font-weight:700; color:#0f766e; opacity:.9;
-  direction:ltr; text-align:right; letter-spacing:.2px;
-}
-.chip{
-  border:1px solid var(--line); background:#fff; color:#374151;
-  border-radius:999px; padding:7px 11px; font-size:12.5px; font-weight:600;
-  min-height:34px;
-}
-.chip.on{background:#0f766e; border-color:#0f766e; color:#fff}
-.opt .opt-k{
-  display:inline-block; font-weight:800; color:var(--muted);
-  margin-inline-end:8px; min-width:14px;
-}
-.opt .opt-t{unicode-bidi:isolate; overflow-wrap:break-word}
-.opt.correct .opt-k{color:var(--ok-ink)}
-.opt.wrong .opt-k{color:var(--no-ink)}
-.mistake-card{background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:12px}
-.mistake-card .qtext{font-size:15px; margin-bottom:10px}
-.mistake-card .explain-text{margin-top:8px; font-size:13.5px; color:#374151; line-height:1.6}
-@media (max-width:420px){
-  .brand{font-size:15px}
-  .credit{font-size:11px}
-  .tab{font-size:12.5px; padding:6px 9px}
-  .chip{font-size:11.5px; padding:6px 9px}
-}
-
-
-.practical-head{padding:14px 16px 4px}
-.practical-head h2{font-size:18px;margin:0 0 4px}
-.practical-filter{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-top:8px}
-.pq-card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 16px;padding:14px}
-.pq-img{display:block;max-width:100%;max-height:56vh;width:auto;height:auto;margin:0 auto 12px;border-radius:10px;background:#fff;object-fit:contain}
-.pq-stem{font-size:15px;line-height:1.6;margin-bottom:12px}
-.pq-opt{display:block;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:8px;font-size:14px;line-height:1.45;color:var(--ink)}
-.pq-opt.is-ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-ink)}
-.pq-opt.is-no{background:var(--no-bg);border-color:var(--no-line);color:var(--no-ink)}
-.pq-imp{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:999px;font-size:11px;padding:2px 8px;margin-bottom:8px}
-.pq-study{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13.5px;line-height:1.7}
-.pq-terms{margin:0 0 8px;padding:0;list-style:none}
-.pq-terms li{margin:2px 0}
-.pq-terms b{color:var(--accent)}
-.practical-nav{display:flex;gap:10px;padding:8px 16px 24px}
-.practical-nav .nav-btn{flex:1}
-
-/* ---------- word-by-word translation ---------- */
-.qar{
-  direction:rtl; text-align:right; font-size:14.5px; line-height:1.7;
-  color:#134e4a; background:#f0fdfa; border:1px solid #99f6e4; border-radius:11px;
-  padding:9px 11px; margin-top:11px; overflow-wrap:break-word; font-weight:500;
-}
-.opt-ar{
-  display:block; direction:rtl; text-align:right; font-size:13px; line-height:1.5;
-  color:#4b5563; margin-top:5px; overflow-wrap:break-word; font-weight:600;
-}
-.opt.correct .opt-ar{color:#14532d}
-.opt.wrong .opt-ar{color:#7f1d1d}
-.gloss{list-style:none; margin:0; padding:0; display:grid; gap:4px; direction:ltr}
-.gloss li{
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px;
-  align-items:baseline; background:#f8fafc; border-radius:8px; padding:5px 8px;
-  font-size:13.5px; line-height:1.45;
-}
-.gloss .ge{direction:ltr; text-align:left; font-weight:700; color:#0f172a; overflow-wrap:anywhere}
-.gloss .ga{direction:rtl; text-align:right; font-weight:600; color:#134e4a; overflow-wrap:break-word}
-.m-qar{font-size:13px; color:#134e4a; line-height:1.6; margin:0 0 6px; overflow-wrap:break-word}
-</style>
+<title>كل المواد · بنوك الأسئلة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='34' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%D9%83%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=1">
 </head>
 <body>
 <header class="topbar">
-  <div class="topbar-row">
-    <div class="brandbox">
-      <h1 class="brand">مراجعة الإنجليزي A1</h1>
-      <p class="credit">ENG022 · English I</p>
-    </div>
-    <div class="tabs">
-      <button class="tab is-active" id="tabQuiz" type="button">الأسئلة</button>
-      <button class="tab" id="tabMistakes" type="button">الأخطاء <span class="badge" id="mistakeBadge">0</span></button>
-    </div>
-  </div>
-  <div class="meta">
-    <span id="counter">…</span>
-    <span id="answeredCount" class="muted">…</span>
-  </div>
-  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+  <h1 class="brand">كل المواد</h1>
+  <p class="sub">بنوك أسئلة السنة الأولى · أسنان</p>
 </header>
 
 <main>
-  <section id="quizView">
-    <div class="filters" id="sectionFilters"></div>
-    <div class="qhead">
-      <span class="qchip" id="qChip">Q1</span>
-      <span class="qchip lec" id="qSec">…</span>
-      <span class="qchip derived" id="qSource" hidden>من الملف</span>
-    </div>
-    <div class="qcard">
-      <p class="qtext" id="qText"></p>
-      <p class="qar" id="qAr" hidden></p>
-    </div>
-    <div class="options" id="options" role="group" aria-label="الاختيارات"></div>
-    <p class="feedback" id="feedback" aria-live="polite"></p>
+  <div class="grid">
 
-    <div class="study" id="studyBlock" hidden>
-      <div class="study-card">
-        <div class="study-title">ترجمة كلمة بكلمة</div>
-        <ul class="terms" id="termsList"></ul>
+    <a class="card" href="/biophysics-mcq/">
+      <span class="card-top">
+        <span class="card-title">Biophysics</span>
+        <span class="count">133 سؤال</span>
+      </span>
+      <span class="card-sub" dir="ltr">PHY261 · Final 24 Dec</span>
+      <span class="card-foot"><span class="go">افتح البنك</span><span class="arrow" aria-hidden="true">←</span></span>
+    </a>
+
+    <a class="card" href="/entrepreneurship-mcq/">
+      <span class="card-top">
+        <span class="card-title">Entrepreneurship</span>
+        <span class="count">350 سؤال</span>
+      </span>
+      <span class="card-sub" dir="ltr">Final exam question bank</span>
+      <span class="card-foot"><span class="go">افتح البنك</span><span class="arrow" aria-hidden="true">←</span></span>
+    </a>
+
+    <a class="card" href="/critical-thinking-mcq/">
+      <span class="card-top">
+        <span class="card-title">Critical Thinking</span>
+        <span class="count">306 سؤال</span>
+      </span>
+      <span class="card-sub" dir="ltr">MAT117 · Final 28 Dec</span>
+      <span class="card-foot"><span class="go">افتح البنك</span><span class="arrow" aria-hidden="true">←</span></span>
+    </a>
+
+    <a class="card" href="/biomaterials-mcq/">
+      <span class="card-top">
+        <span class="card-title">Dental Biomaterials</span>
+        <span class="count">97 سؤال</span>
+      </span>
+      <span class="card-sub" dir="ltr">PDD131</span>
+      <span class="card-foot"><span class="go">افتح البنك</span><span class="arrow" aria-hidden="true">←</span></span>
+    </a>
+
+    <a class="card" href="/biomaterials-images-mcq/">
+      <span class="card-top">
+        <span class="card-title">Biomaterials Practical</span>
+        <span class="count">70 صورة</span>
+      </span>
+      <span class="card-sub" dir="ltr">Images · PDD131</span>
+      <span class="card-foot"><span class="go">افتح البنك</span><span class="arrow" aria-hidden="true">←</span></span>
+    </a>
+
+    <div class="card card-multi">
+      <a class="card-main" href="/experimental-dentistry-mcq/">
+        <span class="card-top">
+          <span class="card-title">Biophysics Practical</span>
+          <span class="count">78 سؤال</span>
+        </span>
+        <span class="card-sub" dir="ltr">Question bank</span>
+        <span class="card-foot"><span class="go">افتح البنك</span><span class="arrow" aria-hidden="true">←</span></span>
+      </a>
+      <div class="variants">
+        <a href="/experimental-dentistry-patterns/">بصمجة</a>
+        <a href="/experimental-dentistry-by-experiment/">بالتجارب</a>
       </div>
-      <div class="study-card explain-card">
-        <div class="study-title">الشرح</div>
-        <p class="explain-text" id="explainText"></p>
-      </div>
     </div>
-    <div class="pagefoot">
-      <a class="foot-btn hub" href="https://mahmedbbvb.github.io/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.5 12 4l8 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2c0 .5.4.8.9.8h10.2c.5 0 .9-.3.9-.8V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل المواد</span></a>
-      <button id="aboutBtn" type="button" class="foot-btn">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="11.1" y="10.4" width="1.9" height="6.4" rx=".95" fill="currentColor"/><circle cx="12.05" cy="7.7" r="1.15" fill="currentColor"/></svg>
-        <span>عن التطبيق</span>
-      </button>
-      <button id="clearBtn" type="button" class="foot-btn danger">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 7h15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9.4 7V5.2c0-.7.6-1.2 1.2-1.2h2.8c.7 0 1.2.5 1.2 1.2V7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6.6 7.4l.8 11c.05.7.6 1.2 1.3 1.2h6.6c.7 0 1.25-.5 1.3-1.2l.8-11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        <span>مسح البيانات</span>
-      </button>
-    </div>
-  </section>
 
+    <a class="card" href="/computers-mcq/">
+      <span class="card-top">
+        <span class="card-title">Computers</span>
+        <span class="count">238 سؤال</span>
+      </span>
+      <span class="card-sub" dir="ltr">CSE012</span>
+      <span class="card-foot"><span class="go">افتح البنك</span><span class="arrow" aria-hidden="true">←</span></span>
+    </a>
 
-  <section id="mistakesView" hidden>
-    <div class="mistakes-head">
-      <h2>الأخطاء</h2>
-      <p id="mistakesSummary" class="muted"></p>
-    </div>
-    <div id="mistakesList" class="mistakes-list"></div>
-  </section>
+    <a class="card" href="/histology-mcq/">
+      <span class="card-top">
+        <span class="card-title">Histology</span>
+        <span class="count">47 صورة</span>
+      </span>
+      <span class="card-sub" dir="ltr">Identify the picture</span>
+      <span class="card-foot"><span class="go">افتح البنك</span><span class="arrow" aria-hidden="true">←</span></span>
+    </a>
+
+    <a class="card" href="/general-anatomy-mcq/">
+      <span class="card-top">
+        <span class="card-title">General Anatomy</span>
+        <span class="count">124 سؤال</span>
+      </span>
+      <span class="card-sub" dir="ltr">BMS112</span>
+      <span class="card-foot"><span class="go">افتح البنك</span><span class="arrow" aria-hidden="true">←</span></span>
+    </a>
+
+    <a class="card" href="/physiology-mcq/">
+      <span class="card-top">
+        <span class="card-title">Physiology</span>
+        <span class="count">77 سؤال</span>
+      </span>
+      <span class="card-sub" dir="ltr">BMS112 · doctor quiz style</span>
+      <span class="card-foot"><span class="go">افتح البنك</span><span class="arrow" aria-hidden="true">←</span></span>
+    </a>
+
+    <a class="card" href="/english-a1-mcq/">
+      <span class="card-top">
+        <span class="card-title">English I</span>
+        <span class="count">122 سؤال</span>
+      </span>
+      <span class="card-sub" dir="ltr">ENG022 · A1</span>
+      <span class="card-foot"><span class="go">افتح البنك</span><span class="arrow" aria-hidden="true">←</span></span>
+    </a>
+
+  </div>
+
+  <p class="note">كل تطبيق بيفتح لوحده، وتقدمك وإجاباتك محفوظين على الجهاز ده بس — مفيش حساب ولا سيرفر.</p>
 </main>
 
-<nav class="navbar" id="navbar">
-  <button id="prevBtn" type="button" class="nav-btn">السابق</button>
-  <button id="nextBtn" type="button" class="nav-btn primary">التالي</button>
-</nav>
-
-<div class="modal" id="clearModal" hidden>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <h2 id="modalTitle">مسح كل البيانات؟</h2>
-    <p>سيتم حذف كل إجاباتك وتقدمك في هذا الجهاز. لا يمكن التراجع عن ذلك.</p>
-    <div class="modal-actions">
-      <button id="cancelClear" type="button" class="nav-btn">إلغاء</button>
-      <button id="confirmClear" type="button" class="nav-btn danger">مسح كل شيء</button>
-    </div>
-  </div>
-</div>
-<div class="modal" id="aboutModal" hidden>
-  <div class="modal-card intro-card about-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
-    <h2 id="aboutTitle">عن التطبيق</h2>
-    <p class="intro-line">English I (ENG022) — أسئلة اختيار من متعدد على كل جزء ممكن ييجي في امتحان A1: فعل be والضمائر، الأرقام والوقت، أدوات السؤال، have got، المضارع البسيط، الكميات some/any/much/many، there is/are وحروف الجر، can والهوايات، المضارع المستمر، الماضي البسيط، الأماكن والاتجاهات، المقارنة، وقطعة قراءة بأسئلتها.</p>
-    <p class="intro-line">المصدر: كتاب المادة English 1 A1 على الـLMS (نسخة مصوّرة من غير نص، فاتبنى الأسئلة على نفس نطاق الوحدات وبنفس شكل أسئلة A1: choose the correct word و complete the sentence و reading).</p>
-    <p class="intro-line">كل سؤال متترجم بالعربي، وتحته قاموس كلمة بكلمة (English = عربي)، وبعد الإجابة شرح يقول ليه الصح صح وليه كل اختيار تاني غلط.</p>
-    <p class="intro-line">قسم الأخطاء بينزل منه السؤال أول ما تحله صح. إجاباتك محفوظة على الجهاز ده بس، مفيش حساب ولا سيرفر.</p>
-    <div class="about-actions">
-      <button id="aboutClose" type="button" class="nav-btn primary">تمام</button>
-    </div>
-  </div>
-</div>
-<div class="toast" id="toast" hidden></div>
-<script>
-window.APP_DATA = {"sections":[["all","كل الأسئلة"],["be","فعل be والضمائر"],["nums","الأرقام والوقت والتاريخ"],["wh","أدوات السؤال والجنسيات"],["have","have got والملكية والعيلة"],["pres","المضارع البسيط والروتين"],["food","الأكل والكميات some/any/much/many"],["home","البيت there is/are وحروف الجر"],["abil","can والهوايات like + ing"],["cont","المضارع المستمر والملابس"],["past","الماضي البسيط والسفر"],["town","الأماكن والاتجاهات must"],["cmp","المقارنة والتفضيل"],["vocab","كلمات ووظائف وعكس الكلمات"],["gram","حروف ربط وأدوات سؤال وقواعد"],["read","قطعة قراءة وأسئلة عليها"]],"questions":[{"id":"e1","sec":"be","q":"Sara and Mona ___ students at KSIU.","o":["is","are","am","be"],"a":1,"qa":"سارة ومُنى ___ طالبات في جامعة الملك سلمان.","oa":["هي (مفرد)","هم/هنّ (جمع)","أنا","يكون"],"g":[["students","طالبات"],["at","في"],["and","و"]],"ex":"الصح are: الفاعل Sara and Mona = اتنين (they)، ومع they بنستخدم are. ليه الباقي غلط: is بتيجي مع he/she/it بس، am بتيجي مع I بس، و be مش بنستخدمها لوحدها في الجملة المثبتة.","i":1},{"id":"e2","sec":"be","q":"I ___ eighteen years old.","o":["am","is","are","be"],"a":0,"qa":"أنا ___ 18 سنة.","oa":["أكون (مع I)","يكون (مع هو/هي)","تكون (مع أنت/هم)","يكون"],"g":[["years old","سنة (في العمر)"],["eighteen","18"]],"ex":"الصح am: مع I بنقول I am دايمًا. is للـhe/she/it، are للـyou/we/they، و be مش بنستخدمها مع I في المضارع.","i":2},{"id":"e3","sec":"be","q":"This is my father. ___ is a doctor.","o":["He","She","It","They"],"a":0,"qa":"ده بابا. ___ دكتور.","oa":["هو","هي","هو/هي (لغير العاقل)","هم"],"g":[["father","بابا / أب"],["doctor","دكتور"]],"ex":"الصح He: father = راجل مفرد، فبنستبدله بـHe. She للأنثى، It للجماد والحيوان، They للجمع.","i":3},{"id":"e4","sec":"be","q":"This is my mother. ___ name is Huda.","o":["His","Her","Their","Your"],"a":1,"qa":"دي ماما. اسم ___ هدى.","oa":["اسمه","اسمها","اسمهم","اسمك"],"g":[["mother","ماما / أم"],["name","اسم"]],"ex":"الصح Her: بنتكلم عن الأم (أنثى) فالملكية بتاعتها her. His للمذكر، Their للجمع، Your للمخاطب.","i":4},{"id":"e5","sec":"be","q":"He ___ a teacher. He is a dentist.","o":["isn't","aren't","am not","don't"],"a":0,"qa":"هو ___ مدرس. هو دكتور أسنان.","oa":["مش (مع هو/هي)","مش (مع هم/أنت)","مش (مع أنا)","لا (فعل مساعد)"],"g":[["teacher","مدرس"],["dentist","دكتور أسنان"]],"ex":"الصح isn't = is not: النفي مع he/she/it بنعمله بـisn't. aren't مع you/we/they، am not مع I، و don't بتنفي فعل عادي مش فعل be.","i":5},{"id":"e6","sec":"be","q":"___ you from Cairo?","o":["Are","Is","Do","Am"],"a":0,"qa":"___ أنت من القاهرة؟","oa":["هل (مع you)","هل (مع هو/هي)","هل (فعل مساعد)","هل (مع I)"],"g":[["from","من"],["Cairo","القاهرة"]],"ex":"الصح Are: السؤال بفعل be بيبدأ بالفعل نفسه، ومع you بنستخدم Are you...? Is للـhe/she/it، و Do للسؤال عن فعل عادي مش be.","i":6},{"id":"e7","sec":"be","q":"My books ___ in my bag.","o":["are","is","am","be"],"a":0,"qa":"كتبي ___ في شنطتي.","oa":["موجودة (مع الجمع)","موجود (مع المفرد)","موجود (مع I)","يكون"],"g":[["books","كتب"],["bag","شنطة"]],"ex":"الصح are: books جمع (they) فبناخد are. is للمفرد، am للـI.","i":7},{"id":"e8","sec":"be","q":"We ___ in the same class.","o":["are","is","am","be"],"a":0,"qa":"إحنا ___ في نفس الفصل.","oa":["احنا (مع we)","هو/هي","أنا","يكون"],"g":[["same","نفس"],["class","فصل / حصة"]],"ex":"الصح are: we دايمًا معاها are. القاعدة: I am، he/she/it is، you/we/they are.","i":8},{"id":"e9","sec":"nums","q":"There are ___ days in a week.","o":["six","seven","twelve","ten"],"a":1,"qa":"في الأسبوع ___ أيام.","oa":["ستة","سبعة","اتناشر","عشرة"],"g":[["days","أيام"],["week","أسبوع"],["there are","فيه / يوجد"]],"ex":"الصح seven: أيام الأسبوع سبعة. twelve = شهور السنة، و ten و six أرقام مش مرتبطة بالسؤال.","i":9},{"id":"e10","sec":"nums","q":"The third month of the year is ___.","o":["February","March","April","May"],"a":1,"qa":"الشهر الثالث في السنة هو ___.","oa":["فبراير","مارس","أبريل","مايو"],"g":[["third","الثالث"],["month","شهر"],["year","سنة"]],"ex":"الصح March: الترتيب January، February، March — فمارس هو الثالث. February التاني، April الرابع، May الخامس.","i":10},{"id":"e11","sec":"nums","q":"It's 7:45. It's ___.","o":["a quarter past seven","a quarter to eight","half past seven","seven fifteen"],"a":1,"qa":"الساعة 7:45. يعني ___.","oa":["والربع بعد السبعة","إلا ربع (تلاتة تربع) تمانية","سبعة ونص","سبعة وربع"],"g":[["quarter","ربع"],["past","بعد (في الوقت)"],["to","إلا (ناقص للوصول)"],["half","نص"]],"ex":"الصح a quarter to eight: لما تكون الدقايق 45 بنقول فاضل ربع لللساعة اللي بعدها، يعني إلا ربع تمانية. a quarter past seven = 7:15، half past seven = 7:30.","i":11},{"id":"e12","sec":"nums","q":"Sunday, Monday, ___, Wednesday.","o":["Tuesday","Thursday","Friday","Saturday"],"a":0,"qa":"الأحد، الاثنين، ___، الأربعاء.","oa":["الثلاثاء","الخميس","الجمعة","السبت"],"g":[["day","يوم"],["week","أسبوع"]],"ex":"الصح Tuesday: الترتيب Sunday, Monday, Tuesday, Wednesday. Thursday بعد الأربعاء، وFriday وSaturday في آخر الأسبوع.","i":12},{"id":"e13","sec":"nums","q":"Twelve o'clock at night is ___.","o":["noon","midnight","morning","evening"],"a":1,"qa":"الساعة 12 بالليل اسمها ___.","oa":["الظهر","منتصف الليل","الصبح","بالليل (بدري)"],"g":[["at night","بالليل"],["twelve","اتناشر"]],"ex":"الصح midnight = منتصف الليل (12 بالليل). noon = 12 بالظهر، morning = الصبح، evening = المسا.","i":13},{"id":"e14","sec":"nums","q":"We have an exam ___ Monday.","o":["in","on","at","to"],"a":1,"qa":"عندنا امتحان ___ يوم الاثنين.","oa":["في (شهر/سنة)","في (يوم محدد)","في (ساعة)","إلى"],"g":[["exam","امتحان"],["Monday","يوم الاثنين"]],"ex":"الصح on: مع أيام الأسبوع بنستخدم on (on Monday). in مع الشهور والسنين (in May)، at مع الساعات (at 9 o'clock).","i":14},{"id":"e15","sec":"nums","q":"My birthday is ___ May.","o":["on","at","in","from"],"a":2,"qa":"عيد ميلادي ___ شهر مايو.","oa":["في (يوم)","في (ساعة)","في (شهر)","من"],"g":[["birthday","عيد ميلاد"],["May","شهر مايو"]],"ex":"الصح in: مع الشهور بنستخدم in (in May). on للأيام، at للساعات.","i":15},{"id":"e16","sec":"nums","q":"The class starts ___ 9 o'clock.","o":["in","on","at","of"],"a":2,"qa":"الحصة بتبدأ ___ الساعة 9.","oa":["في (شهر)","في (يوم)","في (ساعة)","من"],"g":[["class","حصة / فصل"],["starts","تبدأ"],["o'clock","بالظبط (للساعة)"]],"ex":"الصح at: مع الساعة بنقول at 9 o'clock. in للشهور، on للأيام.","i":16},{"id":"e17","sec":"wh","q":"___ is your name?","o":["What","Who","Where","When"],"a":0,"qa":"___ اسمك؟","oa":["إيه","مين","فين","إمتى"],"g":[["name","اسم"]],"ex":"الصح What: بنسأل عن الاسم بـWhat is your name? Who للسؤال عن شخص (مين)، Where للمكان، When للوقت.","i":17},{"id":"e18","sec":"wh","q":"___ do you live?","o":["Where","What","Who","How"],"a":0,"qa":"___ بتسكن؟","oa":["فين","إيه","مين","إزاي"],"g":[["live","تسكن / تعيش"]],"ex":"الصح Where: السؤال عن المكان. What عن الشيء، Who عن الشخص، How عن الحال أو الطريقة.","i":18},{"id":"e19","sec":"wh","q":"___ old are you?","o":["How","What","Who","Where"],"a":0,"qa":"عندك ___ سنة؟ (كام سنة؟)","oa":["قد إيه / كام","إيه","مين","فين"],"g":[["old","كبير في السن"],["years","سنين"]],"ex":"الصح How: السؤال عن العمر ثابت How old are you? مش What old ولا Who old.","i":19},{"id":"e20","sec":"wh","q":"___ is that man? He is my uncle.","o":["Who","What","Where","When"],"a":0,"qa":"___ الراجل ده؟ هو عمي.","oa":["مين","إيه","فين","إمتى"],"g":[["man","راجل"],["uncle","عم / خال"]],"ex":"الصح Who: بنسأل عن شخص. What عن حاجة، Where عن مكان، When عن وقت.","i":20},{"id":"e21","sec":"wh","q":"___ many students are in the class?","o":["How","What","Who","Which"],"a":0,"qa":"فيه ___ طالب في الفصل؟ (كام طالب؟)","oa":["كام / قد إيه","إيه","مين","أنهي"],"g":[["many","كثير"],["students","طلبة"]],"ex":"الصح How: بنسأل عن العدد بـHow many. What many غلط أصلًا، Who للشخص، Which للاختيار بين حاجتين.","i":21},{"id":"e22","sec":"wh","q":"I am from Egypt. I am ___.","o":["Egyptian","Egypt","Egyption","Egyptic"],"a":0,"qa":"أنا من مصر. أنا ___.","oa":["مصري","مصر","(غلط إملائي)","(غلط)"],"g":[["from","من"],["Egypt","مصر"]],"ex":"الصح Egyptian: الجنسية من Egypt بتبقى Egyptian. Egypt اسم البلد بس، والاختيارين التانيين غلط إملائي.","i":22},{"id":"e23","sec":"wh","q":"He is from France. He is ___.","o":["French","France","Franch","Frenchy"],"a":0,"qa":"هو من فرنسا. هو ___.","oa":["فرنسي","فرنسا","(غلط إملائي)","(غلط)"],"g":[["France","فرنسا"]],"ex":"الصح French: الجنسية من France بتبقى French. France اسم البلد فقط.","i":23},{"id":"e24","sec":"have","q":"I ___ two brothers and one sister.","o":["have got","has got","is got","am got"],"a":0,"qa":"أنا ___ أخين وأخت واحدة.","oa":["عندي","عنده/عندها","(غلط)","(غلط)"],"g":[["brothers","أخوات (أولاد)"],["sister","أخت"]],"ex":"الصح have got: مع I/you/we/they بنقول have got. has got مع he/she/it بس، و is got و am got مالهمش معنى.","i":24},{"id":"e25","sec":"have","q":"Mona ___ a new mobile phone.","o":["have got","has got","have","is"],"a":1,"qa":"منى ___ موبايل جديد.","oa":["عندها (مع I/they)","عندها (مع she)","تملك","هي"],"g":[["new","جديد"],["mobile phone","موبايل"]],"ex":"الصح has got: Mona = she، ومع she/it بنقول has got. have got مع I/you/we/they.","i":25},{"id":"e26","sec":"have","q":"This is ___ bag. (Ahmed)","o":["Ahmed's","Ahmed","Ahmeds","of Ahmed"],"a":0,"qa":"دي شنطة ___. (أحمد)","oa":["أحمد (ملكية بـ's)","أحمد","(غلط)","بتاعة أحمد"],"g":[["bag","شنطة"],["this is","دي / ده"]],"ex":"الصح Ahmed's: الملكية للأشخاص بنحط 's على الاسم (Ahmed's bag = شنطة أحمد). من غير 's يبقى مفيش ملكية، و Ahmeds جمع مش ملكية.","i":26},{"id":"e27","sec":"have","q":"My mother's brother is my ___.","o":["uncle","aunt","cousin","nephew"],"a":0,"qa":"أخ ماما هو ___.","oa":["عمي/خالي","عمتي/خالتي","ابن عمي/خالي","ابن أخويا/أختي"],"g":[["mother","ماما"],["brother","أخ"]],"ex":"الصح uncle: أخ الأم أو الأب = عم/خال. aunt = عمة/خالة، cousin = ابن العم/الخال، nephew = ابن الأخ/الأخت.","i":27},{"id":"e28","sec":"have","q":"My father's father is my ___.","o":["grandfather","grandmother","father","son"],"a":0,"qa":"أبو بابا هو ___.","oa":["جدي","جدتي","بابا","ابني"],"g":[["father","بابا"],["grand","كبير (في القرابة)"]],"ex":"الصح grandfather = الجد. grandmother = الجدة، son = الابن.","i":28},{"id":"e29","sec":"have","q":"___ you got a pen, please?","o":["Have","Has","Do","Are"],"a":0,"qa":"___ معاك قلم، لو سمحت؟","oa":["هل (مع you)","هل (مع he/she)","هل (فعل مساعد)","هل (مع be)"],"g":[["pen","قلم"],["please","لو سمحت"]],"ex":"الصح Have: السؤال بـhave got مع you بيبدأ بـHave you got...? Has مع he/she/it بس، Do للسؤال بفعل عادي، Are لفعل be.","i":29},{"id":"e30","sec":"have","q":"We haven't ___ a car.","o":["got","get","gets","getting"],"a":0,"qa":"إحنا معندناش عربية.","oa":["(جزء من have got)","يحصل على","(غلط)","(غلط)"],"g":[["car","عربية"]],"ex":"الصح got: النفي بـhave got بيبقى haven't got. get فعل تاني خالص معناه (يحصل على) ومش بيدخل في التركيب ده.","i":30},{"id":"e31","sec":"pres","q":"She ___ to school every day.","o":["go","goes","going","is go"],"a":1,"qa":"هي ___ المدرسة كل يوم.","oa":["تروح (مع I/they)","تروح (مع he/she)","(صيغة -ing)","(غلط)"],"g":[["every day","كل يوم"],["school","مدرسة"]],"ex":"الصح goes: المضارع البسيط مع he/she/it بنزود s (go → goes). go مع I/you/we/they، و going لوحدها مش فعل رئيسي في الجملة.","i":31},{"id":"e32","sec":"pres","q":"They ___ TV in the evening.","o":["watch","watches","watching","is watch"],"a":0,"qa":"هم ___ تلفزيون بالليل.","oa":["يتفرجوا (مع they)","يتفرج (مع he/she)","(صيغة -ing)","(غلط)"],"g":[["TV","تلفزيون"],["evening","بالليل (بدري)"]],"ex":"الصح watch: مع they مفيش s على الفعل. watches مع he/she/it، watching محتاجة فعل مساعد (are watching).","i":32},{"id":"e33","sec":"pres","q":"He doesn't ___ coffee in the morning.","o":["drinks","drink","drinking","drank"],"a":1,"qa":"هو مش ___ قهوة الصبح.","oa":["يشرب (بـs)","يشرب (المصدر)","(صيغة -ing)","شرب (ماضي)"],"g":[["coffee","قهوة"],["morning","الصبح"]],"ex":"الصح drink: بعد doesn't الفعل بيرجع للمصدر من غير s. drinks بتيجي في المثبت مع he/she/it بس، و drank ماضي.","i":33},{"id":"e34","sec":"pres","q":"___ she like English?","o":["Do","Does","Is","Are"],"a":1,"qa":"___ هي بتحب الإنجليزي؟","oa":["هل (مع they/I)","هل (مع she/he)","هل (فعل be)","هل (جمع)"],"g":[["like","تحب"],["English","الإنجليزي"]],"ex":"الصح Does: السؤال في المضارع البسيط مع she/he/it بيبدأ بـDoes + الفعل في المصدر. Do مع I/you/we/they، Is/Are لفعل be.","i":34},{"id":"e35","sec":"pres","q":"My brother ___ football every Friday.","o":["play","plays","playing","is play"],"a":1,"qa":"أخويا ___ كورة كل جمعة.","oa":["يلعب (مع I/they)","يلعب (مع he)","(صيغة -ing)","(غلط)"],"g":[["football","كورة قدم"],["Friday","الجمعة"]],"ex":"الصح plays: my brother = he، فبنزود s على الفعل في المضارع البسيط.","i":35},{"id":"e36","sec":"pres","q":"I ___ get up at six o'clock. It's my habit.","o":["usually","usual","use","used"],"a":0,"qa":"أنا ___ بصحى الساعة ستة. دي عادتي.","oa":["عادةً","عادي (صفة)","يستخدم","كان بيستخدم"],"g":[["get up","أصحى من النوم"],["habit","عادة"]],"ex":"الصح usually = عادةً: ظرف تكرار في المضارع البسيط. usual صفة (usual day)، use فعل (يستخدم)، used للماضي.","i":36},{"id":"e37","sec":"pres","q":"She is ___ late for class.","o":["never","not never","no","none"],"a":0,"qa":"هي ___ بتتأخر على الحصة.","oa":["أبدًا","(غلط)","لا","مفيش"],"g":[["late","متأخر"],["class","حصة"]],"ex":"الصح never: ظرف النفي، وبتحط بعد فعل be (is never late). not never مفيش نفيين مع بعض في الإنجليزي.","i":37},{"id":"e38","sec":"pres","q":"I go to bed ___ eleven o'clock.","o":["at","on","in","to"],"a":0,"qa":"أنا بنام ___ الساعة 11.","oa":["في (ساعة)","في (يوم)","في (شهر)","إلى"],"g":[["go to bed","ينام / يروح ينام"]],"ex":"الصح at: مع الساعات at eleven o'clock. on للأيام، in للشهور.","i":38},{"id":"e39","sec":"food","q":"There isn't ___ milk in the fridge.","o":["some","any","many","much of"],"a":1,"qa":"مفيش ___ لبن في التلاجة.","oa":["شوية (في المثبت)","أي (في النفي)","كثير (للمعدود)","(غلط)"],"g":[["milk","لبن"],["fridge","تلاجة"]],"ex":"الصح any: في النفي والسؤال بنستخدم any. some في المثبت، many للمعدود بس، و much of مش تركيب صح هنا.","i":39},{"id":"e40","sec":"food","q":"I have ___ apples in my bag.","o":["any","some","much","a"],"a":1,"qa":"عندي ___ تفاح في شنطتي.","oa":["أي (في النفي)","شوية","كثير (لغير المعدود)","واحد"],"g":[["apples","تفاحات"],["bag","شنطة"]],"ex":"الصح some: جملة مثبتة، فبنستخدم some مع الجمع. any للنفي والسؤال، much لغير المعدود.","i":40},{"id":"e41","sec":"food","q":"How ___ water do you drink every day?","o":["many","much","some","any"],"a":1,"qa":"بتشرب ___ مية كل يوم؟ (كام كوباية مية)","oa":["كثير (للمعدود)","كثير (لغير المعدود)","شوية","أي"],"g":[["water","مية"],["drink","يشرب"]],"ex":"الصح much: water غير معدود (مفيش جمع)، فبنسأل بـHow much. How many للمعدود اللي بيتجمع (eggs, books).","i":41},{"id":"e42","sec":"food","q":"How ___ eggs are there in the box?","o":["much","many","any","some"],"a":1,"qa":"فيه ___ بيضة في العلبة؟ (كام بيضة)","oa":["كثير (لغير المعدود)","كثير (للمعدود)","أي","شوية"],"g":[["eggs","بيض"],["box","علبة"]],"ex":"الصح many: eggs معدود وجمعه، فبنسأل بـHow many. How much لغير المعدود زي water و milk.","i":42},{"id":"e43","sec":"food","q":"Would you like ___ tea?","o":["any","some","many","much"],"a":1,"qa":"تحب ___ شاي؟","oa":["أي","شوية","كثير (معدود)","كثير (غير معدود)"],"g":[["Would you like","تحب / تفضل"],["tea","شاي"]],"ex":"الصح some: في العروض والطلبات بنستخدم some حتى لو السؤال (Would you like some tea?). any في السؤال العادي اللي بيستنى yes/no.","i":43},{"id":"e44","sec":"food","q":"Which word is uncountable?","o":["rice","egg","apple","orange"],"a":0,"qa":"أنهي كلمة غير معدودة (مبتتجمعش)؟","oa":["أرز","بيضة","تفاحة","برتقانة"],"g":[["uncountable","غير معدود"],["countable","معدود"]],"ex":"الصح rice: الأرز غير معدود، فمفيش rices. egg/apple/orange معدودة وبتتجمع بـs.","i":44},{"id":"e45","sec":"food","q":"There is a ___ of milk on the table.","o":["bottle","piece","slice","cup of"],"a":0,"qa":"فيه ___ لبن على الترابيزة.","oa":["إزازة","قطعة","شريحة","كوباية (تركيب غلط)"],"g":[["milk","لبن"],["table","ترابيزة"]],"ex":"الصح bottle: بنقول a bottle of milk (إزازة لبن). piece للقطع (a piece of cake)، slice للشرائح (a slice of bread)، و cup of مش بتنفع مع a قبلها في الاختيار ده.","i":45},{"id":"e46","sec":"food","q":"I'd like a ___ of bread, please.","o":["slice","glass","cup","bowl"],"a":0,"qa":"عايز ___ عيش، لو سمحت.","oa":["شريحة","كوباية","فنجان","طبق"],"g":[["bread","عيش"],["I'd like","أنا عايز"]],"ex":"الصح slice: العيش بيتقطع شرائح a slice of bread. glass للمية والعصير، cup للشاي والقهوة، bowl للشوربة.","i":46},{"id":"e47","sec":"home","q":"___ a big kitchen in my flat.","o":["There is","There are","There have","It is"],"a":0,"qa":"___ مطبخ كبير في شقتي.","oa":["فيه (مفرد)","فيه (جمع)","(غلط)","هو"],"g":[["big","كبير"],["kitchen","مطبخ"],["flat","شقة"]],"ex":"الصح There is: kitchen مفرد، فبنقول There is. There are للجمع (There are two rooms)، و There have مش موجودة.","i":47},{"id":"e48","sec":"home","q":"___ four chairs in the dining room.","o":["There is","There are","It is","There be"],"a":1,"qa":"___ أربع كراسي في غرفة السفرة.","oa":["فيه (مفرد)","فيه (جمع)","هو","(غلط)"],"g":[["chairs","كراسي"],["dining room","غرفة السفرة"]],"ex":"الصح There are: four chairs جمع، فبنستخدم There are.","i":48},{"id":"e49","sec":"home","q":"The lamp is ___ the table.","o":["on","in","under","of"],"a":0,"qa":"اللمبة (اللمبة الصغيرة/الأباجورة) ___ الترابيزة.","oa":["على","جوه","تحت","بتاع"],"g":[["lamp","أباجورة / لمبة"],["table","ترابيزة"]],"ex":"الصح on: حاجة فوق سطح حاجة = on. in جوه، under تحت، of للملكية.","i":49},{"id":"e50","sec":"home","q":"My book is ___ the bag. I can't see it.","o":["in","on","at","to"],"a":0,"qa":"كتابي ___ الشنطة. مش شايفه.","oa":["جوه","على","في (مكان مفتوح)","إلى"],"g":[["book","كتاب"],["bag","شنطة"]],"ex":"الصح in: الكتاب جوه الشنطة = in the bag. on فوق السطح، at لنقطة محددة.","i":50},{"id":"e51","sec":"home","q":"The cat is ___ the sofa, hiding.","o":["under","on","in","with"],"a":0,"qa":"القطة ___ الكنبة، مستخبية.","oa":["تحت","فوق","جوه","مع"],"g":[["cat","قطة"],["sofa","كنبة"],["hiding","مستخبي"]],"ex":"الصح under = تحت. on = فوق، in = جوه.","i":51},{"id":"e52","sec":"home","q":"Where is the bank? It's ___ to the pharmacy.","o":["next","near","beside","opposite of"],"a":0,"qa":"فين البنك؟ هو ___ الصيدلية.","oa":["جنب (next to)","قريب","جنب (beside)","قصاد (تركيب غلط)"],"g":[["bank","بنك"],["pharmacy","صيدلية"]],"ex":"الصح next: التركيب الصح next to (جنب/بعد). beside لوحدها بتتنطق من غير to ومش مكتوبة كده هنا، near محتاجة to، و opposite of غلط — الصح opposite بدون of.","i":52},{"id":"e53","sec":"abil","q":"I ___ swim very well. I learned when I was six.","o":["can","can to","cans","am can"],"a":0,"qa":"أنا ___ أعوم كويس. اتعلمت وعندي ست سنين.","oa":["أقدر","(غلط)","(غلط)","(غلط)"],"g":[["swim","يعوم"],["learn","يتعلم"]],"ex":"الصح can: الفعل الناقص can مش بيتغير ومش بياخد to بعده ولا s. can to و cans و am can كلهم غلط.","i":53},{"id":"e54","sec":"abil","q":"She ___ play the piano. She never learned.","o":["can't","can","doesn't can","not can"],"a":0,"qa":"هي ___ تعزف بيانو. عمرها ما اتعلمت.","oa":["مش قادرة","قادرة","(غلط)","(غلط)"],"g":[["play the piano","يعزف بيانو"],["never","أبدًا / عمره ما"]],"ex":"الصح can't = cannot: النفي بـcan. doesn't can و not can تركيبين غلط، لأن can بتنفي نفسها.","i":54},{"id":"e55","sec":"abil","q":"___ you speak English?","o":["Can","Are","Do can","Have"],"a":0,"qa":"___ تتكلم إنجليزي؟","oa":["تقدر","هل (فعل be)","(غلط)","هل (ملكية)"],"g":[["speak","يتكلم"]],"ex":"الصح Can: السؤال بالقدرة بيبدأ بـCan you...? Are you speak غلط، و Do can مينفعش نجمع فعلين مساعدين.","i":55},{"id":"e56","sec":"abil","q":"I like ___ music in the evening.","o":["listening to","listen","to listening","listens"],"a":0,"qa":"أنا بحب ___ موسيقى بالليل.","oa":["أسمع (بعد like بنضيف ing)","يسمع","(غلط)","يسمع (بـs)"],"g":[["music","موسيقى"],["evening","بالليل"]],"ex":"الصح listening to: بعد like بنستخدم الفعل + ing، و listen بياخد to مع الشيء اللي بتسمعه. listen و listens مش صح بعد like.","i":56},{"id":"e57","sec":"abil","q":"He loves ___ football with his friends.","o":["playing","play","plays","to playing"],"a":0,"qa":"هو بيحب ___ كورة مع أصحابه.","oa":["يلعب (بعد love)","يلعب","يلعب (بـs)","(غلط)"],"g":[["loves","بيحب جدًا"],["friends","أصحاب"]],"ex":"الصح playing: بعد أفعال الإعجاب (like, love, enjoy) الفعل بييجي + ing. play و plays شكلهم غلط هنا.","i":57},{"id":"e58","sec":"abil","q":"I hate ___ up early in winter.","o":["getting","get","gets","to getting"],"a":0,"qa":"أنا بكره ___ بدري في الشتا.","oa":["أصحى (بعد hate)","أصحى","(غلط)","(غلط)"],"g":[["hate","يكره"],["early","بدري"],["winter","الشتا"]],"ex":"الصح getting: بعد hate برضه بنستخدم الفعل + ing. لاحظ إن get بيتضاعف الحرف (get → getting).","i":58},{"id":"e59","sec":"cont","q":"Look! It ___ outside now.","o":["is raining","rains","rain","raining"],"a":0,"qa":"بص! الدنيا ___ برة دلوقتي.","oa":["بتمطر (دلوقتي)","بتمطر (عادة)","تمطر","(صيغة -ing لوحدها)"],"g":[["outside","برة"],["now","دلوقتي"],["Look!","بص!"]],"ex":"الصح is raining: المضارع المستمر (am/is/are + ing) للحاجة اللي بتحصل دلوقتي، وكلمة now دليل. rains للعادة، و raining لوحدها ناقصة فعل مساعد.","i":59},{"id":"e60","sec":"cont","q":"Be quiet! The baby ___ .","o":["is sleeping","sleeps","sleep","slept"],"a":0,"qa":"اسكت! البيبي ___.","oa":["نايم (دلوقتي)","بينام (عادة)","ينام","نام (ماضي)"],"g":[["quiet","هادي / ساكت"],["baby","بيبي"]],"ex":"الصح is sleeping: الحالة دلوقتي، فبنستخدم المضارع المستمر. sleeps للعادة اليومية.","i":60},{"id":"e61","sec":"cont","q":"I ___ a red shirt today.","o":["am wearing","wear","wears","wore"],"a":0,"qa":"أنا ___ قميص أحمر النهاردة.","oa":["لابس (دلوقتي)","ألبس (عادة)","يلبس","لبست (ماضي)"],"g":[["shirt","قميص"],["today","النهاردة"]],"ex":"الصح am wearing: بنستخدم المضارع المستمر للحاجة اللي لابسها دلوقتي. wear للعادة، wore ماضي.","i":61},{"id":"e62","sec":"cont","q":"She ___ to the shop at the moment.","o":["is going","goes","go","went"],"a":0,"qa":"هي ___ المحل في اللحظة دي.","oa":["رايحة (دلوقتي)","بتروح (عادة)","تروح","راحت (ماضي)"],"g":[["shop","محل"],["at the moment","في اللحظة دي"]],"ex":"الصح is going: at the moment = دلوقتي، فالمضارع المستمر. goes للعادة.","i":62},{"id":"e63","sec":"cont","q":"These ___ are too small for me.","o":["shoes","shoe","shoeses","shoe's"],"a":0,"qa":"الـ___ دي صغيرة عليّا أوي.","oa":["جزم","جزمة","(غلط)","(غلط)"],"g":[["too small","صغيرة أوي"],["These","دول"]],"ex":"الصح shoes: بعد These بنستخدم الجمع shoes. shoe مفرد (مش مع These)، و shoeses و shoe's غلط.","i":63},{"id":"e64","sec":"cont","q":"How much ___ this T-shirt?","o":["is","are","do","does"],"a":0,"qa":"بكام ___ التيشيرت ده؟","oa":["(مع مفرد)","(مع جمع)","(فعل مساعد)","(فعل مساعد)"],"g":[["How much","بكام"],["T-shirt","تيشيرت"]],"ex":"الصح is: بنسأل عن سعر حاجة مفردة بـHow much is this...? لو جمع بنقول How much are these...?","i":64},{"id":"e65","sec":"cont","q":"I'd like to ___ this jacket, please.","o":["buy","buying","buys","bought"],"a":0,"qa":"عايز ___ الجاكيت ده، لو سمحت.","oa":["أشتري","(صيغة -ing)","(بـs)","اشتريت"],"g":[["jacket","جاكيت"],["I'd like to","أنا عايز"]],"ex":"الصح buy: بعد to بنستخدم المصدر من غير إضافات. buying و buys و bought مش صح بعد to.","i":65},{"id":"e66","sec":"past","q":"Yesterday I ___ to the market with my mother.","o":["went","go","goes","going"],"a":0,"qa":"امبارح أنا ___ السوق مع ماما.","oa":["رحت","أروح","يروح","(صيغة -ing)"],"g":[["yesterday","امبارح"],["market","سوق"]],"ex":"الصح went: yesterday = ماضي، وماضي go هو went. go/goes مضارع، و going محتاجة فعل مساعد.","i":66},{"id":"e67","sec":"past","q":"She ___ TV last night.","o":["watched","watch","watches","watching"],"a":0,"qa":"هي ___ تلفزيون امبارح بالليل.","oa":["اتفرجت","يتفرج","تتفرج","(صيغة -ing)"],"g":[["last night","امبارح بالليل"]],"ex":"الصح watched: الماضي البسيط للأفعال المنتظمة بنزود ed (watch → watched). last night دليل على الماضي.","i":67},{"id":"e68","sec":"past","q":"They ___ very happy at the party.","o":["were","was","are","be"],"a":0,"qa":"هم ___ مبسوطين جدًا في الحفلة.","oa":["كانوا","كان","موجودين (حاضر)","يكون"],"g":[["party","حفلة"],["happy","مبسوط"]],"ex":"الصح were: ماضي be مع they = were. was مع I/he/she/it، are حاضر.","i":68},{"id":"e69","sec":"past","q":"I ___ my homework two hours ago.","o":["did","do","does","done"],"a":0,"qa":"أنا عملت واجبي من ساعتين.","oa":["عملت","أعمل","يعمل","(التصريف التالت)"],"g":[["homework","واجب"],["ago","قبل / من (مدة فاتت)"]],"ex":"الصح did: ago بتدل على الماضي، وماضي do = did. done بتيجي بعد have بس.","i":69},{"id":"e70","sec":"past","q":"___ you see the film last night?","o":["Did","Do","Does","Were"],"a":0,"qa":"___ شفت الفيلم امبارح بالليل؟","oa":["هل (ماضي)","هل (حاضر)","هل (مع he/she)","هل (فعل be)"],"g":[["film","فيلم"]],"ex":"الصح Did: السؤال في الماضي البسيط بيبدأ بـDid + الفعل في المصدر. Do/Does للحاضر، Were لفعل be بس.","i":70},{"id":"e71","sec":"past","q":"He didn't ___ to the party yesterday.","o":["come","came","comes","coming"],"a":0,"qa":"هو مجاش الحفلة امبارح.","oa":["يجي (مصدر)","جه (ماضي)","يجي (بـs)","(صيغة -ing)"],"g":[["party","حفلة"]],"ex":"الصح come: بعد didn't الفعل يبقى مصدر. came ماضي ومينفعش بعد didn't، لأن الماضي اتحط في did.","i":71},{"id":"e72","sec":"past","q":"We went to Alexandria ___ train.","o":["by","on","in","with"],"a":0,"qa":"رحنا إسكندرية ___ القطر.","oa":["بـ (وسيلة مواصلات)","على","في","مع"],"g":[["train","قطر"],["went","رحنا"]],"ex":"الصح by: وسائل المواصلات بـby (by train, by bus, by car). on/in بيبقوا مع تفاصيل تانية زي on foot.","i":72},{"id":"e73","sec":"past","q":"Last year we ___ in Cairo.","o":["were","was","are","be"],"a":0,"qa":"السنة اللي فاتت إحنا ___ في القاهرة.","oa":["كنا","كان","احنا (حاضر)","يكون"],"g":[["last year","السنة اللي فاتت"]],"ex":"الصح were: ماضي be مع we = were. was مع المفرد I/he/she/it.","i":73},{"id":"e74","sec":"town","q":"Excuse me, how do I ___ to the station?","o":["get","go","arrive","reach"],"a":0,"qa":"لو سمحت، إزاي ___ المحطة؟","oa":["أوصل","أروح","أوصل (محتاجة at)","أوصل (محتاجة مفعول مباشر)"],"g":[["station","محطة"],["Excuse me","لو سمحت"]],"ex":"الصح get: التعبير الثابت هو How do I get to...? arrive بياخد at، reach بياخد المفعول من غير to.","i":74},{"id":"e75","sec":"town","q":"___ left at the traffic lights.","o":["Turn","Go","Take","Make"],"a":0,"qa":"___ شمال عند الإشارة.","oa":["اتجه / خُد","روح","خد","اعمل"],"g":[["traffic lights","إشارة المرور"],["left","شمال"]],"ex":"الصح Turn: تعليمات الطريق بنقول Turn left / Turn right. go left مش شائع في التعليمات، و take/make مش صح هنا.","i":75},{"id":"e76","sec":"town","q":"You ___ smoke here. It is forbidden.","o":["mustn't","must","don't have to","can"],"a":0,"qa":"أنت ___ تدخن هنا. ممنوع.","oa":["ممنوع (لازم ما)","لازم","مش لازم (مسموح بس مش إجباري)","تقدر"],"g":[["smoke","يدخن"],["forbidden","ممنوع"]],"ex":"الصح mustn't = ممنوع تمامًا. must = لازم، don't have to = مش لازم (مسموح)، can = مسموح — وكلهم عكس المطلوب.","i":76},{"id":"e77","sec":"town","q":"You ___ do your homework every day. It is important.","o":["must","mustn't","can't","don't"],"a":0,"qa":"أنت ___ تعمل واجبك كل يوم. ده مهم.","oa":["لازم","ممنوع","مش قادر","لا"],"g":[["homework","واجب"],["important","مهم"]],"ex":"الصح must = لازم (إلزام). mustn't ممنوع، can't مش قادر، don't نفي عادي.","i":77},{"id":"e78","sec":"town","q":"I buy medicine at the ___.","o":["pharmacy","bakery","library","bank"],"a":0,"qa":"أنا بشتري دوا من ___.","oa":["الصيدلية","الفرن","المكتبة","البنك"],"g":[["medicine","دوا"],["buy","يشتري"]],"ex":"الصح pharmacy = الصيدلية. bakery = فرن، library = مكتبة، bank = بنك.","i":78},{"id":"e79","sec":"town","q":"You can post a letter at the ___.","o":["post office","police station","bus stop","supermarket"],"a":0,"qa":"تقدر تبعت جواب من ___.","oa":["مكتب البريد","قسم الشرطة","موقف الأتوبيس","السوبر ماركت"],"g":[["post a letter","يبعت جواب"]],"ex":"الصح post office = مكتب البريد. police station قسم شرطة، bus stop موقف، supermarket سوبر ماركت.","i":79},{"id":"e80","sec":"cmp","q":"Cairo is ___ than Alexandria.","o":["bigger","big","biggest","more big"],"a":0,"qa":"القاهرة ___ من إسكندرية.","oa":["أكبر","كبيرة","الأكبر","(غلط)"],"g":[["than","من (في المقارنة)"]],"ex":"الصح bigger: الصفة القصيرة في المقارنة بنزود er وبتتضاعف الحرف (big → bigger) + than. biggest للتفضيل، more big غلط.","i":80},{"id":"e81","sec":"cmp","q":"This is the ___ book in the library.","o":["best","better","good","most good"],"a":0,"qa":"ده ___ كتاب في المكتبة.","oa":["أحسن","أحسن (مقارنة)","جيد","(غلط)"],"g":[["library","مكتبة"]],"ex":"الصح best: التفضيل (the + superlative) لـgood هو best. better للمقارنة بين اتنين، good صفة عادية، most good غلط.","i":81},{"id":"e82","sec":"cmp","q":"My sister is ___ than me.","o":["taller","tall","tallest","more tall"],"a":0,"qa":"أختي ___ مني.","oa":["أطول","طويلة","الأطول","(غلط)"],"g":[["sister","أخت"]],"ex":"الصح taller: صفة قصيرة + er + than. tallest للتفضيل من غير than، و more tall غلط.","i":82},{"id":"e83","sec":"cmp","q":"English is ___ than maths for me.","o":["easier","easy","easiest","more easy"],"a":0,"qa":"الإنجليزي ___ من الرياضة (الرياضيات) بالنسبالي.","oa":["أسهل","سهل","الأسهل","(غلط)"],"g":[["maths","رياضيات"]],"ex":"الصح easier: easy بتنتهي بـy فبنحولها لـi ونزود er (easy → easier). easiest من غير than، و more easy غلط.","i":83},{"id":"e84","sec":"cmp","q":"She is the ___ student in the class.","o":["most intelligent","more intelligent","intelligent","intelligenter"],"a":0,"qa":"هي ___ طالبة في الفصل.","oa":["الأذكى","أذكى (مقارنة)","ذكية","(غلط)"],"g":[["intelligent","ذكي"],["class","فصل"]],"ex":"الصح most intelligent: الصفات الطويلة بتاخد the most في التفضيل. more intelligent للمقارنة بين اتنين، و intelligenter مش كلمة.","i":84},{"id":"e85","sec":"read","q":"Read: My name is Omar. I am nineteen years old and I am a student at King Salman International University. I study dentistry. I get up at six o'clock every day and go to the university by bus. In the evening I study for two hours, then I watch TV with my family. On Friday I play football with my friends. — What does Omar study?","o":["Dentistry","Medicine","English","Engineering"],"a":0,"qa":"اقرأ: اسمي عمر. عندي 19 سنة وأنا طالب في جامعة الملك سلمان الدولية. أدرس طب أسنان. بصحى الساعة 6 كل يوم وبروح الجامعة بالأتوبيس. بالليل بذاكر ساعتين وبعدها بتفرج على التلفزيون مع أهلي. يوم الجمعة بلعب كورة مع أصحابي. — عمر بيدرس إيه؟","oa":["طب أسنان","طب بشري","إنجليزي","هندسة"],"g":[["dentistry","طب أسنان"],["student","طالب"],["university","جامعة"]],"ex":"الصح Dentistry: الجملة الثالثة بتقول I study dentistry. باقي الاختيارات مذكورة في القطعة.","i":85},{"id":"e86","sec":"read","q":"From the same text about Omar — How does he go to the university?","o":["By bus","By car","On foot","By train"],"a":0,"qa":"من نفس القطعة — إزاي بيروح الجامعة؟","oa":["بالأتوبيس","بالعربية","مشي","بالقطر"],"g":[["by bus","بالأتوبيس"],["go to","يروح"]],"ex":"الصح By bus: القطعة بتقول go to the university by bus. مفيش ذكر لعربية أو قطر أو مشي.","i":86},{"id":"e87","sec":"read","q":"From the same text about Omar — What does he do after studying in the evening?","o":["He watches TV","He plays football","He goes to bed","He cooks dinner"],"a":0,"qa":"من نفس القطعة — بيعمل إيه بعد المذاكرة بالليل؟","oa":["بيتفرج على التلفزيون","بيلعب كورة","بينام","بيطبخ"],"g":[["then","بعد كده"],["watch TV","يتفرج على التلفزيون"]],"ex":"الصح He watches TV: القطعة بتقول then I watch TV with my family. كورة يوم الجمعة بس، ومفيش ذكر للنوم أو الطبخ.","i":87},{"id":"e88","sec":"read","q":"From the same text about Omar — When does he play football?","o":["On Friday","Every day","In the evening","On Sunday"],"a":0,"qa":"من نفس القطعة — بيلعب كورة إمتى؟","oa":["يوم الجمعة","كل يوم","بالليل","يوم الأحد"],"g":[["Friday","الجمعة"],["friends","أصحاب"]],"ex":"الصح On Friday: آخر جملة On Friday I play football with my friends.","i":88},{"id":"e89","sec":"read","q":"Read: Nada is a nurse in a small hospital in El Tor. She starts work at eight in the morning and finishes at four. She likes her job because she helps people. After work she goes home and cooks dinner for her family. On the weekend she visits her mother. — Where does Nada work?","o":["In a hospital","In a school","In a bank","In a shop"],"a":0,"qa":"اقرأ: ندى ممرضة في مستشفى صغير في الطور. بتبدأ شغلها الساعة 8 الصبح وتخلص الساعة 4. بتحب شغلها لأنها بتساعد الناس. بعد الشغل بتروح البيت وتطبخ العشا لأهلها. في الويك إند بتزور مامتها. — ندى بتشتغل فين؟","oa":["في مستشفى","في مدرسة","في بنك","في محل"],"g":[["nurse","ممرضة"],["hospital","مستشفى"]],"ex":"الصح In a hospital: أول جملة بتقول Nada is a nurse in a small hospital.","i":89},{"id":"e90","sec":"read","q":"From the same text about Nada — What time does she finish work?","o":["At four","At eight","At six","At five"],"a":0,"qa":"من نفس القطعة — بتخلص شغل الساعة كام؟","oa":["الساعة 4","الساعة 8","الساعة 6","الساعة 5"],"g":[["finish","يخلص"],["start","يبدأ"]],"ex":"الصح At four: starts at eight and finishes at four. الثمانية وقت البداية مش النهاية.","i":90},{"id":"e91","sec":"read","q":"From the same text about Nada — Why does she like her job?","o":["Because she helps people","Because it is easy","Because it is near her house","Because she likes hospitals"],"a":0,"qa":"من نفس القطعة — بتحب شغلها ليه؟","oa":["لأنها بتساعد الناس","لأنه سهل","لأنه قريب من بيتها","لأنها بتحب المستشفيات"],"g":[["because","لأن"],["help","يساعد"]],"ex":"الصح Because she helps people: القطعة بتقول She likes her job because she helps people.","i":91},{"id":"e92","sec":"read","q":"From the same text about Nada — What does she do on the weekend?","o":["She visits her mother","She works at the hospital","She cooks dinner","She goes to El Tor"],"a":0,"qa":"من نفس القطعة — بتعمل إيه في الويك إند؟","oa":["بتزور مامتها","بتشتغل في المستشفى","بتطبخ العشا","بتروح الطور"],"g":[["visit","يزور"],["weekend","نهاية الأسبوع"]],"ex":"الصح She visits her mother: آخر جملة On the weekend she visits her mother. الطبخ بعد الشغل مش في الويك إند.","i":92},{"id":"e93","sec":"vocab","q":"A person who works in a hospital and helps the doctor is a ___.","o":["nurse","driver","farmer","waiter"],"a":0,"qa":"الشخص اللي بيشتغل في المستشفى وبيساعد الدكتور هو ___.","oa":["ممرض/ممرضة","سواق","فلاح","ويتر"],"g":[["hospital","مستشفى"],["helps","يساعد"]],"ex":"الصح nurse: الممرض هو اللي بيساعد الدكتور في المستشفى. driver سواق، farmer فلاح، waiter ويتر.","i":93},{"id":"e94","sec":"vocab","q":"My father works in a school. He is a ___.","o":["teacher","tailor","baker","pilot"],"a":0,"qa":"بابا بيشتغل في مدرسة. هو ___.","oa":["مدرس","خياط","خباز","طيار"],"g":[["works","يشتغل"],["school","مدرسة"]],"ex":"الصح teacher: اللي بيشتغل في مدرسة هو المدرس. tailor خياط، baker خباز، pilot طيار.","i":94},{"id":"e95","sec":"vocab","q":"We see with our ___.","o":["eyes","ears","hands","feet"],"a":0,"qa":"إحنا بنشوف بـ___.","oa":["عيون","ودان","إيدين","رجلين"],"g":[["see","يشوف"],["with","بـ"]],"ex":"الصح eyes: الشوف بالعين. ears للسمع، hands للإمساك، feet للمشي.","i":95},{"id":"e96","sec":"vocab","q":"We hear with our ___.","o":["ears","eyes","nose","mouth"],"a":0,"qa":"إحنا بنسمع بـ___.","oa":["ودان","عيون","مناخير","بق"],"g":[["hear","يسمع"]],"ex":"الصح ears: السمع بالودن. eyes للشوف، nose للشم، mouth للأكل والكلام.","i":96},{"id":"e97","sec":"vocab","q":"I have a headache. I should take some ___.","o":["medicine","bread","shoes","paper"],"a":0,"qa":"عندي صداع. لازم آخد ___.","oa":["دوا","عيش","جزم","ورق"],"g":[["headache","صداع"],["should","لازم / يُفضّل"]],"ex":"الصح medicine: الصداع بيتعالج بالدوا. bread و shoes و paper مالهمش علاقة بالعلاج.","i":97},{"id":"e98","sec":"vocab","q":"It is very ___ today. Take an umbrella.","o":["rainy","sunny","hot","dry"],"a":0,"qa":"النهاردة ___ جدًا. خد شمسية.","oa":["ممطر","مشمس","حار","جاف"],"g":[["umbrella","شمسية"],["Take","خد"]],"ex":"الصح rainy: الشمية بتبقى مع المطر. sunny و hot و dry مش محتاجين شمسية.","i":98},{"id":"e99","sec":"vocab","q":"In summer the weather is usually ___.","o":["hot","cold","snowy","freezing"],"a":0,"qa":"في الصيف الجو عادةً ___.","oa":["حار","بارد","مثلج","متجمد"],"g":[["summer","الصيف"],["weather","الجو / الطقس"]],"ex":"الصح hot: الصيف حار. cold و snowy و freezing للشتا.","i":99},{"id":"e100","sec":"vocab","q":"The opposite of 'big' is ___.","o":["small","tall","long","wide"],"a":0,"qa":"عكس كلمة big هو ___.","oa":["صغير","طويل","طويل (في الطول)","عريض"],"g":[["opposite","عكس"]],"ex":"الصح small: عكس big = small. tall/long للطول، wide للعرض.","i":100},{"id":"e101","sec":"vocab","q":"The opposite of 'expensive' is ___.","o":["cheap","rich","old","new"],"a":0,"qa":"عكس كلمة expensive هو ___.","oa":["رخيص","غني","قديم","جديد"],"g":[["expensive","غالي"]],"ex":"الصح cheap: عكس الغالي هو الرخيص. rich غني، old قديم، new جديد.","i":101},{"id":"e102","sec":"vocab","q":"The opposite of 'difficult' is ___.","o":["easy","hard","heavy","slow"],"a":0,"qa":"عكس كلمة difficult هو ___.","oa":["سهل","صعب","تقيل","بطيء"],"g":[["difficult","صعب"]],"ex":"الصح easy: عكس الصعب هو السهل. hard = صعب برضه، heavy تقيل، slow بطيء.","i":102},{"id":"e103","sec":"vocab","q":"The opposite of 'always' is ___.","o":["never","sometimes","usually","often"],"a":0,"qa":"عكس كلمة always هو ___.","oa":["أبدًا","أحيانًا","عادةً","كثيرًا"],"g":[["always","دايمًا"]],"ex":"الصح never: عكس دايمًا هو أبدًا. sometimes و usually و often درجات تكرار في النص.","i":103},{"id":"e104","sec":"vocab","q":"I am thirsty. I want some ___.","o":["water","bread","rice","meat"],"a":0,"qa":"أنا عطشان. عايز ___.","oa":["مية","عيش","أرز","لحمة"],"g":[["thirsty","عطشان"],["want","عايز"]],"ex":"الصح water: العطش بيتحل بالمية. bread/rice/meat أكل للجوع.","i":104},{"id":"e105","sec":"vocab","q":"I am hungry. I want some ___.","o":["food","water","milk","tea"],"a":0,"qa":"أنا جعان. عايز ___.","oa":["أكل","مية","لبن","شاي"],"g":[["hungry","جعان"]],"ex":"الصح food: الجوع بيتحل بالأكل. water و milk و tea مشروبات.","i":105},{"id":"e106","sec":"vocab","q":"We sleep in a ___.","o":["bedroom","kitchen","bathroom","garage"],"a":0,"qa":"إحنا بنام في ___.","oa":["غرفة النوم","المطبخ","الحمام","الجراج"],"g":[["sleep","ينام"]],"ex":"الصح bedroom: غرفة النوم. kitchen للمطبخ، bathroom للحمام، garage للجراج.","i":106},{"id":"e107","sec":"vocab","q":"We cook food in the ___.","o":["kitchen","bedroom","garden","garage"],"a":0,"qa":"إحنا بنطبخ في ___.","oa":["المطبخ","غرفة النوم","الحديقة","الجراج"],"g":[["cook","يطبخ"]],"ex":"الصح kitchen: الطبخ في المطبخ. bedroom للنوم، garden للحديقة، garage للعربية.","i":107},{"id":"e108","sec":"vocab","q":"I go to the ___ to buy food and milk.","o":["supermarket","library","hospital","station"],"a":0,"qa":"بروح ___ لأشتري أكل ولبن.","oa":["السوبر ماركت","المكتبة","المستشفى","المحطة"],"g":[["buy","يشتري"]],"ex":"الصح supermarket: بنشتري الأكل من السوبر ماركت. library للمكتبة، hospital للمستشفى، station للمحطة.","i":108},{"id":"e109","sec":"gram","q":"There are ___ months in a year.","o":["twelve","seven","four","ten"],"a":0,"qa":"في السنة ___ شهر.","oa":["اتناشر","سبعة","أربعة","عشرة"],"g":[["months","شهور"],["year","سنة"]],"ex":"الصح twelve: شهور السنة 12. سبعة أيام الأسبوع، أربعة فصول السنة.","i":109},{"id":"e110","sec":"gram","q":"My name is Ali ___ I am a student.","o":["and","but","or","so"],"a":0,"qa":"اسمي علي ___ أنا طالب.","oa":["و","لكن","أو","عشان كده"],"g":[["student","طالب"]],"ex":"الصح and: بنوصل معلومتين بـand. but للتناقض، or للاختيار، so للنتيجة.","i":110},{"id":"e111","sec":"gram","q":"I like tea ___ I don't like coffee.","o":["but","and","or","because"],"a":0,"qa":"أنا بحب الشاي ___ مش بحب القهوة.","oa":["لكن","و","أو","لأن"],"g":[["coffee","قهوة"],["like","يحب"]],"ex":"الصح but: في تناقض بين الجملتين، فبنستخدم but. and للجمع، or للاختيار، because للسبب.","i":111},{"id":"e112","sec":"gram","q":"I stayed at home ___ I was ill.","o":["because","but","or","so"],"a":0,"qa":"قعدت في البيت ___ كنت عيان.","oa":["لأن","لكن","أو","عشان كده"],"g":[["stayed","قعد / بات"],["ill","عيان"]],"ex":"الصح because: الجملة التانية سبب، فبنستخدم because. but للتناقض، or للاختيار، so للنتيجة.","i":112},{"id":"e113","sec":"gram","q":"___ is your birthday? In May.","o":["When","Where","Who","What"],"a":0,"qa":"___ عيد ميلادك؟ في مايو.","oa":["إمتى","فين","مين","إيه"],"g":[["birthday","عيد ميلاد"]],"ex":"الصح When: الإجابة (In May) وقت، فالسؤال عن الوقت بـWhen.","i":113},{"id":"e114","sec":"gram","q":"___ do you go to school? By bus.","o":["How","What","Who","Why"],"a":0,"qa":"___ بتروح المدرسة؟ بالأتوبيس.","oa":["إزاي / بأي وسيلة","إيه","مين","ليه"],"g":[["school","مدرسة"],["By bus","بالأتوبيس"]],"ex":"الصح How: السؤال عن الوسيلة أو الطريقة بـHow. What عن الشيء، Who عن الشخص، Why عن السبب.","i":114},{"id":"e115","sec":"gram","q":"___ are you sad? Because I lost my pen.","o":["Why","When","Where","Who"],"a":0,"qa":"___ أنت زعلان؟ عشان ضيعت قلمي.","oa":["ليه","إمتى","فين","مين"],"g":[["sad","زعلان"],["lost","ضيّع"]],"ex":"الصح Why: الإجابة بـBecause معناها إن السؤال عن السبب، وده Why. When للوقت، Where للمكان، Who للشخص.","i":115},{"id":"e116","sec":"gram","q":"This is my pen and ___ is your pen.","o":["that","these","those","them"],"a":0,"qa":"ده قلمي و___ قلمك.","oa":["ده/داك (مفرد بعيد)","دول (قريب)","دول (بعيد)","هم"],"g":[["pen","قلم"]],"ex":"الصح that: للمفرد البعيد. these جمع قريب، those جمع بعيد، them ضمير مفعول مش صفة.","i":116},{"id":"e117","sec":"gram","q":"___ books are mine.","o":["These","This","That","It"],"a":0,"qa":"___ كتب بتاعتي.","oa":["دول","ده","داك","هو"],"g":[["books","كتب"],["mine","بتاعي"]],"ex":"الصح These: books جمع قريب، فبنستخدم These. This و That للمفرد، It ضمير مفرد.","i":117},{"id":"e118","sec":"gram","q":"I don't have ___ money.","o":["any","some","much of","many"],"a":0,"qa":"معنديش ___ فلوس.","oa":["أي","شوية","(غلط)","كثير (للمعدود)"],"g":[["money","فلوس"]],"ex":"الصح any: في النفي بنستخدم any. some في المثبت، money غير معدود فمينفعش many.","i":118},{"id":"e119","sec":"gram","q":"My brother is a dentist. ___ works in El Tor.","o":["He","She","It","They"],"a":0,"qa":"أخويا دكتور أسنان. ___ بيشتغل في الطور.","oa":["هو","هي","هو (لغير العاقل)","هم"],"g":[["brother","أخ"],["works","بيشتغل"]],"ex":"الصح He: brother مذكر مفرد، فبنستبدله بـHe.","i":119},{"id":"e120","sec":"gram","q":"There ___ any milk in the fridge.","o":["isn't","aren't","not","haven't"],"a":0,"qa":"مفيش لبن في التلاجة.","oa":["(نفي مع مفرد غير معدود)","(نفي مع جمع)","لا","(غلط)"],"g":[["milk","لبن"],["fridge","تلاجة"]],"ex":"الصح isn't: milk غير معدود ومفرد، فبنقول There isn't any milk. aren't مع الجمع، و not لوحدها مش بتنفي.","i":120},{"id":"e121","sec":"gram","q":"I ___ born in 2008.","o":["was","were","am","is"],"a":0,"qa":"أنا اتولدت سنة 2008.","oa":["(ماضي مع I)","(ماضي مع we/they)","(حاضر مع I)","(حاضر مع he)"],"g":[["born","اتولد"],["in 2008","سنة 2008"]],"ex":"الصح was: ماضي be مع I = was. were مع you/we/they، am و is حاضر.","i":121},{"id":"e122","sec":"gram","q":"She ___ to the doctor yesterday.","o":["went","goes","go","going"],"a":0,"qa":"هي ___ للدكتور امبارح.","oa":["راحت","بتروح","تروح","(صيغة -ing)"],"g":[["doctor","دكتور"],["yesterday","امبارح"]],"ex":"الصح went: yesterday = ماضي، وماضي go = went.","i":122}]};</script>
-<script>
-(function () {
-  'use strict';
-
-  var DATA = window.APP_DATA;
-  var QS = DATA.questions;
-  var SECS = DATA.sections;
-  var KEY = 'english-a1-mcq-v1';
-
-  var SEC_NAME = {};
-  SECS.forEach(function (s) { SEC_NAME[s[0]] = s[1]; });
-
-  var state = {
-    view: 'quiz',
-    filter: 'all',
-    answers: {},
-    cur: { quiz: 0 }
-  };
-
-  var el = {};
-  ['tabQuiz', 'tabMistakes', 'mistakeBadge', 'counter', 'answeredCount',
-   'progressFill', 'quizView', 'mistakesView', 'sectionFilters', 'qChip', 'qSec', 'qSource',
-   'qText', 'qAr', 'options', 'feedback', 'studyBlock', 'termsList', 'explainText',
-   'mistakesSummary', 'mistakesList', 'navbar', 'prevBtn', 'nextBtn', 'clearModal', 'cancelClear',
-   'confirmClear', 'toast', 'aboutModal', 'aboutClose', 'aboutBtn', 'clearBtn'].forEach(function (id) {
-    el[id] = document.getElementById(id);
-  });
-
-  function load() {
-    try {
-      var raw = localStorage.getItem(KEY);
-      if (!raw) return;
-      var s = JSON.parse(raw);
-      if (s && typeof s === 'object') {
-        state.answers = s.answers || {};
-        state.cur = s.cur || state.cur;
-        state.filter = s.filter || 'all';
-        state.view = s.view === 'mistakes' ? 'mistakes' : 'quiz';
-      }
-    } catch (e) {}
-  }
-
-  function save() {
-    try {
-      localStorage.setItem(KEY, JSON.stringify({
-        answers: state.answers, cur: state.cur, filter: state.filter, view: state.view
-      }));
-    } catch (e) {}
-  }
-
-  function toast(msg) {
-    el.toast.textContent = msg;
-    el.toast.hidden = false;
-    clearTimeout(toast._t);
-    toast._t = setTimeout(function () { el.toast.hidden = true; }, 2200);
-  }
-
-  function filtered() {
-    if (state.filter === 'all') return QS;
-    return QS.filter(function (q) { return q.sec === state.filter; });
-  }
-
-  function isWrong(q) {
-    var a = state.answers[q.id];
-    return a !== undefined && a !== q.a;
-  }
-
-  function wrongList() { return QS.filter(isWrong); }
-
-  function answeredCount() {
-    return QS.filter(function (q) { return state.answers[q.id] !== undefined; }).length;
-  }
-
-  function correctCount() {
-    return QS.filter(function (q) { return state.answers[q.id] === q.a; }).length;
-  }
-
-  function clamp(n, lo, hi) { return Math.min(Math.max(n, lo), hi); }
-
-  function paintBadges() {
-    el.mistakeBadge.textContent = String(wrongList().length);
-  }
-
-  function paintProgress() {
-    var done = answeredCount();
-    var pct = QS.length ? Math.round((done / QS.length) * 100) : 0;
-    el.progressFill.style.width = pct + '%';
-    el.answeredCount.textContent = done + '/' + QS.length + ' متجاوب';
-    el.counter.textContent = correctCount() + ' صح · ' + wrongList().length + ' خطأ';
-  }
-
-  function setView(v) {
-    state.view = (v === 'mistakes') ? v : 'quiz';
-    el.quizView.hidden = state.view !== 'quiz';
-    el.mistakesView.hidden = state.view !== 'mistakes';
-    el.navbar.hidden = state.view !== 'quiz';
-    [['tabQuiz', 'quiz'], ['tabMistakes', 'mistakes']].forEach(function (p) {
-      el[p[0]].classList.toggle('is-active', p[1] === state.view);
-    });
-    save();
-    if (state.view === 'quiz') renderQuiz();
-    else renderMistakes();
-  }
-
-  function renderFilters() {
-    el.sectionFilters.innerHTML = '';
-    SECS.forEach(function (s) {
-      var n = s[0] === 'all' ? QS.length : QS.filter(function (q) { return q.sec === s[0]; }).length;
-      if (!n) return;
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'chip' + (state.filter === s[0] ? ' on' : '');
-      b.textContent = s[1] + ' (' + n + ')';
-      b.addEventListener('click', function () {
-        state.filter = s[0];
-        state.cur.quiz = 0;
-        save();
-        renderFilters();
-        renderQuiz();
-      });
-      el.sectionFilters.appendChild(b);
-    });
-  }
-
-  function optionButtons(container, q, chosen, onPick, live) {
-    container.innerHTML = '';
-    q.o.forEach(function (text, k) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'opt';
-      var lab = document.createElement('span');
-      lab.className = 'opt-k';
-      lab.textContent = String.fromCharCode(65 + k);
-      var tx = document.createElement('span');
-      tx.className = 'opt-t';
-      tx.textContent = text;
-      b.appendChild(lab);
-      b.appendChild(tx);
-      if (q.oa && q.oa[k]) {
-        var ar = document.createElement('span');
-        ar.className = 'opt-ar';
-        ar.textContent = q.oa[k];
-        b.appendChild(ar);
-      }
-      if (chosen !== undefined && !live) {
-        b.disabled = true;
-        if (k === q.a) b.classList.add('correct');
-        else if (k === chosen) b.classList.add('wrong');
-        if (k === chosen && k === q.a) b.classList.add('correct');
-      }
-      b.addEventListener('click', function () { onPick(k); });
-      container.appendChild(b);
-    });
-  }
-
-  function renderQuiz() {
-    var list = filtered();
-    if (!list.length) return;
-    var i = clamp(state.cur.quiz || 0, 0, list.length - 1);
-    state.cur.quiz = i;
-    var q = list[i];
-    var chosen = state.answers[q.id];
-
-    el.qChip.textContent = 'Q' + q.i;
-    el.qSec.textContent = SEC_NAME[q.sec] || '';
-    el.qSource.hidden = true;
-    el.qText.textContent = q.q;
-    if (q.qa) { el.qAr.textContent = q.qa; el.qAr.hidden = false; }
-    else { el.qAr.textContent = ''; el.qAr.hidden = true; }
-    optionButtons(el.options, q, chosen, function (k) { pick(q, k); });
-
-    if (chosen === undefined) {
-      el.feedback.textContent = '';
-      el.studyBlock.hidden = true;
-    } else {
-      var rightTxt = q.o[q.a] + (q.oa && q.oa[q.a] ? ' — ' + q.oa[q.a] : '');
-      el.feedback.textContent = chosen === q.a ? 'صح — ' + rightTxt : 'غلط — الصح: ' + rightTxt;
-      el.feedback.className = 'feedback ' + (chosen === q.a ? 'ok' : 'no');
-      paintStudy(q, chosen);
-    }
-    save();
-    paintProgress();
-  }
-
-  function paintStudy(q, chosen) {
-    el.termsList.innerHTML = '';
-    el.termsList.className = 'gloss';
-    var pairs = (q.g && q.g.length) ? q.g : (q.terms || []);
-    pairs.forEach(function (pair) {
-      var li = document.createElement('li');
-      var en = document.createElement('span');
-      en.className = 'ge';
-      en.textContent = pair[0];
-      var ar = document.createElement('span');
-      ar.className = 'ga';
-      ar.textContent = pair[1];
-      li.appendChild(en);
-      li.appendChild(ar);
-      el.termsList.appendChild(li);
-    });
-    el.explainText.textContent = q.ex || '';
-    el.studyBlock.hidden = false;
-  }
-
-  function pick(q, k, retry) {
-    if (state.answers[q.id] !== undefined && !retry) return;
-    state.answers[q.id] = k;
-    save();
-    if (state.view === 'quiz') renderQuiz();
-    else renderMistakes();
-    paintBadges();
-  }
-
-  function renderMistakes() {
-    var list = wrongList();
-    el.mistakesSummary.textContent = list.length
-      ? list.length + ' سؤال غلط. أول ما تحل السؤال صح بينزل من القايمة.'
-      : 'مفيش أخطاء دلوقتي.';
-    el.mistakesList.innerHTML = '';
-    list.forEach(function (q) {
-      var card = document.createElement('div');
-      card.className = 'mistake-card';
-      var h = document.createElement('p');
-      h.className = 'qtext';
-      h.textContent = 'Q' + q.i + ' · ' + q.q;
-      card.appendChild(h);
-      if (q.qa) {
-        var qa = document.createElement('p');
-        qa.className = 'm-qar';
-        qa.textContent = q.qa;
-        card.appendChild(qa);
-      }
-      var opts = document.createElement('div');
-      opts.className = 'options';
-      optionButtons(opts, q, state.answers[q.id], function (k) { pick(q, k, true); }, true);
-      card.appendChild(opts);
-      var fb = document.createElement('p');
-      fb.className = 'feedback no';
-      fb.textContent = 'الصح: ' + q.o[q.a] + (q.oa && q.oa[q.a] ? ' — ' + q.oa[q.a] : '');
-      card.appendChild(fb);
-      var ex = document.createElement('p');
-      ex.className = 'explain-text';
-      ex.textContent = q.ex || '';
-      card.appendChild(ex);
-      el.mistakesList.appendChild(card);
-    });
-    paintProgress();
-  }
-
-  function step(d) {
-    if (state.view === 'quiz') {
-      var list = filtered();
-      state.cur.quiz = clamp((state.cur.quiz || 0) + d, 0, list.length - 1);
-      save();
-      renderQuiz();
-    }
-  }
-
-  el.tabQuiz.addEventListener('click', function () { setView('quiz'); });
-  el.tabMistakes.addEventListener('click', function () { setView('mistakes'); });
-  el.prevBtn.addEventListener('click', function () { step(-1); });
-  el.nextBtn.addEventListener('click', function () { step(1); });
-
-  el.aboutBtn.addEventListener('click', function () { el.aboutModal.hidden = false; });
-  el.aboutClose.addEventListener('click', function () { el.aboutModal.hidden = true; });
-  el.clearBtn.addEventListener('click', function () { el.clearModal.hidden = false; });
-  el.cancelClear.addEventListener('click', function () { el.clearModal.hidden = true; });
-  el.confirmClear.addEventListener('click', function () {
-    state.answers = {};
-    state.cur = { quiz: 0 };
-    try { localStorage.removeItem(KEY); } catch (e) {}
-    el.clearModal.hidden = true;
-    toast('تم مسح البيانات');
-    paintBadges();
-    paintProgress();
-    setView(state.view);
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') step(1);
-    if (e.key === 'ArrowRight') step(-1);
-  });
-
-  load();
-  renderFilters();
-  paintBadges();
-  setView(state.view);
-})();
-
-</script>
-
+<footer class="pagefoot">
+  <span>Rady · بنوك الأسئلة</span>
+</footer>
 </body>
 </html>
